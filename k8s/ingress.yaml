@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: streaming-gateway
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  rules:
+  - host: streaming.local
+    http:
+      paths:
+      - path: /movies(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: catalog-service
+            port:
+              number: 3001
+      - path: /watchlist(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: watchlist-service
+            port:
+              number: 3002

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: watchlist-service
+  labels:
+    app: watchlist-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: watchlist-service
+  template:
+    metadata:
+      labels:
+        app: watchlist-service
+    spec:
+      containers:
+      - name: watchlist-service
+        image: pumpkinlyd/watchlist-service:v1
+        ports:
+        - containerPort: 3002
+        env:
+        - name: PORT
+          value: "3002"
+        - name: CATALOG_SERVICE_URL
+          value: "http://catalog-service:3001"

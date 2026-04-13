@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: streaming-service-account
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: streaming-role
+  namespace: default
+rules:
+- apiGroups: [""]
+  resources: ["pods", "services"]
+  verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: streaming-rolebinding
+  namespace: default
+subjects:
+- kind: ServiceAccount
+  name: streaming-service-account
+  namespace: default
+roleRef:
+  kind: Role
+  name: streaming-role
+  apiGroup: rbac.authorization.k8s.io
